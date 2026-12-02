@@ -174,10 +174,12 @@ export type TeamExtraMember = {
   name: string;
   role: string;
   /**
-   * Persoonlijke beschrijving/bio.
-   * Leeg of weggelaten = niet renderen. Later invullen volstaat.
+   * Korte bio voor compacte kaarten (bv. homepage).
+   * Leeg of weggelaten = niet renderen.
    */
   description?: string;
+  /** Uitgebreide bio in paragrafen (teampagina) */
+  paragraphs?: readonly string[];
   /** Volledige portretfoto (WebP), zelfde aanpak als artsenfoto's */
   image?: string;
   /** Vierkante thumbnail voor teamkaarten / homepage */
@@ -195,17 +197,21 @@ export function resolveTeamDescription(
   return trimmed ? trimmed : undefined;
 }
 
-/**
- * Justine — onthaal & secretariaat.
- * Vul later `description` in; homepage en teampagina tonen die automatisch.
- */
+/** Justine — onthaal & secretariaat */
 export const TEAM_SECRETARY: TeamExtraMember = {
   name: "Justine",
   role: "Onthaal & secretariaat",
-  description: undefined,
   image: "/images/justine.webp",
   imageThumb: "/images/justine-thumb.webp",
   imageAlt: "Justine, onthaal en secretariaat bij Huisartsenpraktijk Semmerzake",
+  paragraphs: [
+    "Hallo! Ik ben de praktijkassistente/secretaresse van de praktijk en help jullie met veel plezier verder met al jullie vragen.",
+    "Ik studeerde orthopedagogie aan de hogeschool in Antwerpen. Ik ben van nature een enthousiast en sociaal persoon en vind het heel belangrijk om mensen te helpen, naar hen te luisteren en hen met een glimlach verder te helpen. Een vriendelijk woordje of een luisterend oor kan soms al een groot verschil maken.",
+    "Wat ik het leukste vind aan mijn job? Zonder twijfel het sociale contact! Ik geniet van de fijne gesprekken, de spontane babbeltjes aan het onthaal en het persoonlijke contact met patiënten. Het geeft me veel voldoening om ervoor te zorgen dat iedereen zich welkom en op zijn gemak voelt in onze praktijk.",
+    "Naast mijn werk ben ik trotse mama van twee kinderen. In mijn vrije tijd trek ik er graag op uit om samen met vrienden of familie nieuwe plaatsen te ontdekken en mooie reizen te maken. Daarnaast sta ik ook heel graag in de keuken. Ik kook met veel plezier voor anderen, want samen genieten van lekker eten en gezellig samenzijn vind ik heerlijk!",
+    "Je kan bij mij terecht voor praktische vragen, het maken van afspraken of gewoon wanneer je wat hulp nodig hebt. Ik help jullie met veel enthousiasme en een glimlach graag verder!",
+    "Ik kijk ernaar uit om jullie te ontmoeten.",
+  ],
 };
 
 /** Diëtiste — na onthaal/secretariaat in het teamoverzicht */

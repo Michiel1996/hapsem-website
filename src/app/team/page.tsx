@@ -101,17 +101,15 @@ export default function TeamPage() {
             className="mt-20"
           />
 
-          <div className="mx-auto max-w-sm">
-            <AnimateOnScroll>
-              <TeamMemberCard
-                name={TEAM_SECRETARY.name}
-                role={TEAM_SECRETARY.role}
-                description={TEAM_SECRETARY.description}
-                image={TEAM_SECRETARY.imageThumb ?? TEAM_SECRETARY.image}
-                imageAlt={TEAM_SECRETARY.imageAlt}
-              />
-            </AnimateOnScroll>
-          </div>
+          <AnimateOnScroll>
+            <DoctorProfileFeatured
+              name={TEAM_SECRETARY.name}
+              role={TEAM_SECRETARY.role}
+              image={TEAM_SECRETARY.image!}
+              imageAlt={TEAM_SECRETARY.imageAlt ?? TEAM_SECRETARY.name}
+              paragraphs={TEAM_SECRETARY.paragraphs ?? []}
+            />
+          </AnimateOnScroll>
 
           <SectionHeading
             title="Diëtiste"
